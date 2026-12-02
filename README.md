@@ -33,3 +33,10 @@ Core starter asset as a reference only. See [catalog and developer review](docs/
 or [دليل الكتالوج بالعربية](docs/CATALOG.ar.md). Offline metadata lint and
 ZIP screening do not replace Core validation or prove rendering/security.
 No theme is certified by this catalog and no new package is published.
+
+## Review evidence (preview)
+
+Use [the review guide](docs/REVIEW.md) or [دليل المراجعة](docs/REVIEW.ar.md)
+to record evidence against exact candidate and Core revisions. Review lint
+checks structure and identity only; it does not verify reports or authorize
+publication. The ledger initially contains no reviews.
