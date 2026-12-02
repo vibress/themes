@@ -24,3 +24,12 @@ No download URL, package name, install command or compatibility claim is adverti
 ## License
 
 Proposed MIT license: see [LICENSE.proposed](LICENSE.proposed). Adoption and publication require the repository owner's decision.
+
+## Theme catalog and package review (preview)
+
+The [catalog](catalog/themes.json) separates upstream reference artifacts
+from unapproved theme candidates. The initial catalog records the published
+Core starter asset as a reference only. See [catalog and developer review](docs/CATALOG.md)
+or [دليل الكتالوج بالعربية](docs/CATALOG.ar.md). Offline metadata lint and
+ZIP screening do not replace Core validation or prove rendering/security.
+No theme is certified by this catalog and no new package is published.

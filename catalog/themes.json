@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "referenceArtifacts": [
+    {
+      "coreTag": "v1.1.0",
+      "asset": "vibress-theme-starter.zip",
+      "sha256": "077339c4d522accb81ff780b98b37879c5a3c6d87972bf8bf3300c856c4eed5c",
+      "sizeBytes": 10064,
+      "status": "upstream-reference-only"
+    }
+  ],
+  "candidates": []
+}
