@@ -9,3 +9,7 @@ __pycache__/
 *.log
 *.pem
 *.key
+
+# Generated theme archives (never commit binaries)
+dist/
+*.zip
