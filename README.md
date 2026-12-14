@@ -40,3 +40,11 @@ Use [the review guide](docs/REVIEW.md) or [دليل المراجعة](docs/REVIE
 to record evidence against exact candidate and Core revisions. Review lint
 checks structure and identity only; it does not verify reports or authorize
 publication. The ledger initially contains no reviews.
+
+## Imported theme sources and designer kit
+
+Imported from `vibress/vibress` @ `9b45e0278845c80448744e3a3926ef91d0acdab7` (source files only; generated `.zip` archives are not committed and no release is published):
+
+- `themes/morrowe-magazine/` — Morrowe Magazine editorial theme source (`v1.1.0`, Theme API v1).
+- `VIBRESS_THEME_DESIGNER_PACKAGE/` — Theme Designer Package guides, examples, `starter-theme/`, and offline `scripts/validate-theme.mjs`.
+- `scripts/pack-morrowe-theme.js` and `scripts/pack-theme-designer-package.js` — Local packaging helpers writing to `dist/` (gitignored).
