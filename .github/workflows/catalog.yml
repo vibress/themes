@@ -20,3 +20,43 @@ jobs:
           python3 -B scripts/check_catalog.py lint
           python3 -B scripts/check_reviews.py
           python3 -B -m unittest discover -s tests -v
+      - name: Validate imported themes (Theme API v1)
+        run: |
+          node --version
+          node VIBRESS_THEME_DESIGNER_PACKAGE/scripts/validate-theme.mjs themes/morrowe-magazine
+          node VIBRESS_THEME_DESIGNER_PACKAGE/scripts/validate-theme.mjs VIBRESS_THEME_DESIGNER_PACKAGE/starter-theme
+      - name: Dry-run theme packaging rehearsal into temp directory
+        run: |
+          set -euo pipefail
+          tmp_dir="$(mktemp -d "${RUNNER_TEMP:-/tmp}/vibress-theme-pack.XXXXXX")"
+          trap 'rm -rf "$tmp_dir"' EXIT
+
+          morrowe_zip="$tmp_dir/MORROWE_VIBRESS_MAGAZINE_v1.1.0.zip"
+          designer_zip="$tmp_dir/VIBRESS_THEME_DESIGNER_PACKAGE.zip"
+
+          MORROWE_THEME_OUTPUT="$morrowe_zip" node scripts/pack-morrowe-theme.js
+          VIBRESS_THEME_DESIGNER_PACKAGE_OUTPUT="$designer_zip" node scripts/pack-theme-designer-package.js
+
+          node VIBRESS_THEME_DESIGNER_PACKAGE/scripts/validate-theme.mjs "$morrowe_zip"
+
+          python3 -B - "$designer_zip" "$tmp_dir/embedded-starter.zip" <<'PY'
+          import sys, zipfile
+          designer_zip, starter_out = sys.argv[1], sys.argv[2]
+          with zipfile.ZipFile(designer_zip) as zf:
+              names = set(zf.namelist())
+              required = {
+                  "00-START-HERE.md",
+                  "PACKAGE_VERSION",
+                  "scripts/validate-theme.mjs",
+                  "vibress-theme-starter.zip",
+              }
+              missing = sorted(required - names)
+              if missing:
+                  raise SystemExit(f"Designer package missing required entries: {missing}")
+              with open(starter_out, "wb") as out:
+                  out.write(zf.read("vibress-theme-starter.zip"))
+              print(f"Designer package rehearsal OK ({len(names)} entries)")
+          PY
+
+          node VIBRESS_THEME_DESIGNER_PACKAGE/scripts/validate-theme.mjs "$tmp_dir/embedded-starter.zip"
+          test -z "$(git status --porcelain)"
