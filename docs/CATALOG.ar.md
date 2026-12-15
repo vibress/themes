@@ -3,16 +3,13 @@
 يبقى Core المصدر الوحيد لمحرك العرض والتثبيت والتحقق من الثيمات وإعداداتها.
 هذا المستودع للبيانات التحريرية والفحص الأولي، وليس محركًا بديلًا أو سوقًا.
 
-العقد المرجعي هو [Theme API v1 في الإصدار v1.1.0](https://github.com/vibress/vibress/blob/v1.1.0/docs/themes/specification.md).
-راجع [دليل المطور](https://github.com/vibress/vibress/blob/v1.1.0/docs/themes/developer-guide.md)
-و[كود التحقق الفعلي](https://github.com/vibress/vibress/blob/v1.1.0/packages/theme-core/src/zip-validator.ts).
+العقد المرجعي هو [Theme API v1 على فرع main في Core](https://github.com/vibress/vibress/blob/main/docs/themes/specification.md).
+راجع [دليل المطور](https://github.com/vibress/vibress/blob/main/docs/themes/developer-guide.md)
+و[كود التحقق الفعلي](https://github.com/vibress/vibress/blob/main/packages/theme-core/src/zip-validator.ts).
 يمنع الكود JavaScript العشوائي ويحدد نسبة التوسع الإجمالية عند 20:1، بخلاف
 بعض تفاصيل التوثيق الأمني الأقدم. أعد التحقق عند دعم إصدار آخر.
 
-سُجل اسم وحجم وبصمة ملف Starter Theme المنشور في
-[إصدارات Core](https://github.com/vibress/vibress/releases/tag/v1.1.0)
-كمرجع فقط. لم نفحص بايتاته أو مصدره أو ترخيصه أو عرضه الفعلي. لا يعني
-وجود المرجع أن الثيم معتمد، ولا يكفي الحصول على بصمة من التنزيل نفسه لإثبات الثقة.
+قائمة `referenceArtifacts` في `catalog/themes.json` فارغة (`[]`)؛ إذ يُبنى الثيم المبدئي (`vibress-theme-starter.zip`) محليًا من `VIBRESS_THEME_DESIGNER_PACKAGE/starter-theme/` ويُضمَّن داخل `VIBRESS_THEME_DESIGNER_PACKAGE.zip` في هذا المستودع بدلًا من الإشارة إلى أصل إصدار خارجي في Core.
 
 ## تقديم ثيم للمراجعة
 

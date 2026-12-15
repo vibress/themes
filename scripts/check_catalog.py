@@ -37,7 +37,7 @@ def matches(pattern, value):
 
 
 def tag(value):
-    return isinstance(value, str) and value.startswith('v') and matches(VERSION, value[1:])
+    return isinstance(value, str) and (value == 'main' or (value.startswith('v') and matches(VERSION, value[1:])))
 
 
 def unique(pairs):
