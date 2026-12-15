@@ -6,17 +6,13 @@ an optional offline first-pass ZIP screening tool, not a theme engine.
 
 ## Version and trust boundaries
 
-Reference contract: published Core tag `v1.1.0`, [Theme API v1 specification](https://github.com/vibress/vibress/blob/v1.1.0/docs/themes/specification.md), [developer guide](https://github.com/vibress/vibress/blob/v1.1.0/docs/themes/developer-guide.md), and [actual ZIP validator](https://github.com/vibress/vibress/blob/v1.1.0/packages/theme-core/src/zip-validator.ts).
+Reference contract: Core `main` branch, [Theme API v1 specification](https://github.com/vibress/vibress/blob/main/docs/themes/specification.md), [developer guide](https://github.com/vibress/vibress/blob/main/docs/themes/developer-guide.md), and [actual ZIP validator](https://github.com/vibress/vibress/blob/main/packages/theme-core/src/zip-validator.ts).
 The code is the reference for admission checks: it prohibits arbitrary JS
 and uses a 20:1 aggregate expansion limit, unlike parts of the older security
 prose. Recheck the actual target version before changing the policy. No
 claim about unreleased Core candidates is made here.
 
-The catalog records the upstream starter ZIP's name, size and digest as
-observed in the GitHub Releases API for [v1.1.0](https://github.com/vibress/vibress/releases/tag/v1.1.0).
-Its bytes, provenance, license and rendered output have not been verified
-by this repository. It is an upstream reference, not a certified catalog
-entry. Do not treat the digest from the API as independent authorization.
+`referenceArtifacts` in `catalog/themes.json` is empty (`[]`); the starter theme (`vibress-theme-starter.zip`) is built locally from `VIBRESS_THEME_DESIGNER_PACKAGE/starter-theme/` and included inside `VIBRESS_THEME_DESIGNER_PACKAGE.zip` in this repository rather than referencing an external Core release asset.
 No official theme is approved in this schema: all submitted items must have
 `status: candidate`. Do not add install links for unreviewed themes.
 

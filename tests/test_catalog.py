@@ -16,7 +16,7 @@ import check_catalog as c
 class CatalogTests(unittest.TestCase):
     def setUp(self):
         self.row = dict(id='fixture-theme', version='1.0.0', themeApi=1,
-                        coreTag='v1.1.0', sourceRevision='a'*40,
+                        coreTag='main', sourceRevision='a'*40,
                         archiveSha256='b'*64, license='MIT', locales=['en', 'ar'], rtl=True, status='candidate')
         self.manifest = dict(id='fixture-theme', version='1.0.0', themeApi=1, name='Fixture only',
                              localization=dict(supportsLocales=['en', 'ar'], rtl=True))
